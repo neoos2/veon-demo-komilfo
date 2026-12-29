@@ -1,0 +1,45 @@
+---
+import BeforeAfter from "./BeforeAfter.astro";
+import { links, works } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<section id="works" data-rec="R-005" class="section works" aria-labelledby="works-title">
+  <div class="container">
+    <div class="works__head">
+      <h2 id="works-title" class="h2">Найкращі роботи — тут. Тисячі інших — в Instagram</h2>
+      <p class="muted">Кожна робота підписана назвою відтінку або техніки — так, як її називає стиліст.</p>
+    </div>
+
+    <div class="works__grid">
+      {works.slice(0, 5).map((w, i) => (
+        <figure class={i === 0 ? "work work--big" : "work"}>
+          {i === 0 ? (
+            <img src={B + `img/gal/${w.file}-900.webp`} srcset={`${B}img/gal/${w.file}-420.webp 420w, ${B}img/gal/${w.file}-900.webp 900w`} sizes="(min-width: 1024px) 50vw, 100vw" width="900" height="1125" alt={`${w.name}, робота COMME il FAUT`} loading="lazy" decoding="async" />
+          ) : (
+            <img src={B + `img/gal/${w.file}-420.webp`} width="420" height="525" alt={`${w.name}, робота COMME il FAUT`} loading="lazy" decoding="async" />
+          )}
+          <figcaption>{w.name}<span>{w.kind}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="works__side">
+      <figure class="work works__six">
+        <img src={B + `img/gal/${works[5].file}-420.webp`} width="420" height="525" alt={`${works[5].name}, робота COMME il FAUT`} loading="lazy" decoding="async" />
+        <figcaption>{works[5].name}<span>{works[5].kind}</span></figcaption>
+      </figure>
+      <div class="works__side-text">
+        <p class="lead">До і після: каліфорнійське мелірування. Тягніть лінію, щоб побачити різницю.</p>
+        <div class="works__more">
+          <a class="btn btn--ghost" href={links.instagram} target="_blank" rel="noopener">Більше робіт в Instagram</a>
+          <span class="muted" style="font-size: var(--fs-small)">27 тис. підписників — за даними сайту салону</span>
+        </div>
+      </div>
+      <BeforeAfter
+        before={B + "img/ba/ba-cal-do.webp"}
+        after={B + "img/ba/ba-cal-pislia.webp"}
+        name="Каліфорнійське мелірування"
+      />
+    </div>
+  </div>
+</section>

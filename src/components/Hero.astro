@@ -1,0 +1,44 @@
+---
+import { links, contact, heroStrands } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+---
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <h1 id="hero-title" class="hero__h1">{h1}</h1>
+
+    <div class="hero__offer">
+      <p class="hero__lead">
+        Фарбування й тонування <span class="num">від 2 300 грн</span>, AirTouch і балаяж <span class="num">від 4 500 грн</span>, жіноча стрижка <span class="num">від 800 грн</span>. Консультація безкоштовна.
+      </p>
+      <a class="btn hero__cta" data-rec="R-002" href={links.book} target="_blank" rel="noopener">Записатися онлайн</a>
+      <p class="hero__steps">Онлайн-запис: оберіть послугу, стиліста й вільний час.</p>
+      <div class="channels">
+        <a class="tlink" href={links.instagramDirect} target="_blank" rel="noopener">Instagram</a>
+        <a class="tlink" href={links.telegram} target="_blank" rel="noopener">Telegram</a>
+        <a class="tlink" href={links.phone}><span class="label">Тел.:</span><span class="num">{contact.phoneText}</span></a>
+      </div>
+    </div>
+
+    <ul class="strands" data-rec="R-005, SE-R001" aria-label="Роботи салону з назвами відтінків">
+      {heroStrands.map((s, i) => (
+        <li>
+          <button class="strand" type="button" aria-expanded="false" data-strand data-n={String(i + 1).padStart(2, "0")} style={`--i:${i}`}>
+            <span class="strand__img">
+              <img src={B + `img/gal/${s.file}-420.webp`} width="420" height="525" alt={`${s.name}, робота COMME il FAUT`} decoding="async" fetchpriority={i < 2 ? "high" : "auto"} />
+            </span>
+            <span class="strand__name">{s.name}</span>
+          </button>
+        </li>
+      ))}
+      <li class="strands__caption" aria-live="polite" data-strand-caption>Торкніться пасма, щоб побачити назву відтінку</li>
+    </ul>
+
+    <div class="hero__facts">
+      <p><strong>{contact.address}</strong></p>
+      <p class="hours num">{contact.hours.map((h) => <span>{h.days} {h.time}</span>)}</p>
+      <p><span class="num">{contact.rating}</span>&nbsp;★ у Google — <span class="num">{contact.reviewsCount}</span>&nbsp;відгуки</p>
+    </div>
+  </div>
+</section>

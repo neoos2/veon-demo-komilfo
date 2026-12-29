@@ -1,0 +1,16 @@
+---
+import { faq } from "../data/site";
+---
+<section id="faq" data-rec="W-R004" class="section faq" aria-labelledby="faq-title">
+  <div class="container faq__layout">
+    <h2 id="faq-title" class="h2">Що варто знати перед записом</h2>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

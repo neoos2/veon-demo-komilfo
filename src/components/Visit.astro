@@ -1,0 +1,37 @@
+---
+import { links, contact } from "../data/site";
+---
+<section id="visit" data-rec="W-R002" class="section visit" aria-labelledby="visit-title">
+  <div class="container">
+    <h2 id="visit-title" class="h2">Гнатюка, 18 — у центрі Львова</h2>
+    <div class="visit__layout">
+      <div class="visit__block">
+        <h3>Адреса</h3>
+        <p class="visit__addr">{contact.address}</p>
+        <div class="visit__ctas">
+          <a class="btn" href={links.book} target="_blank" rel="noopener">Записатися онлайн</a>
+          <a class="btn btn--ghost" href={links.maps} target="_blank" rel="noopener">Відкрити в Google Maps</a>
+        </div>
+      </div>
+      <div class="visit__block">
+        <h3>Години</h3>
+        <dl class="visit__hours num">
+          {contact.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+        </dl>
+        <p class="visit__note">{contact.hoursNote}</p>
+        <h3 style="margin-top: var(--s-5)">Правила запису</h3>
+        <p class="visit__note" style="margin-top: 0">Можна запізнитися до 15 хвилин. Скасувати чи перенести запис можна не пізніше ніж за 24 години до візиту.</p>
+      </div>
+      <div class="visit__block">
+        <h3>Зв'язок</h3>
+        <p><a class="tlink" href={links.phone}><span class="label">Тел.:</span><span class="num">{contact.phoneText}</span></a></p>
+        <div class="visit__channels">
+          <a class="tlink" href={links.viber}>Viber</a>
+          <a class="tlink" href={links.instagramDirect} target="_blank" rel="noopener">Instagram</a>
+          <a class="tlink" href={links.telegram} target="_blank" rel="noopener">Telegram</a>
+          <a class="tlink" href={links.facebook} target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

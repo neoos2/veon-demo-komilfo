@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Works from "../components/Works.astro";
+import Prices from "../components/Prices.astro";
+import Stylists from "../components/Stylists.astro";
+import Reviews from "../components/Reviews.astro";
+import Story from "../components/Story.astro";
+import Gift from "../components/Gift.astro";
+import Faq from "../components/Faq.astro";
+import Visit from "../components/Visit.astro";
+import Footer from "../components/Footer.astro";
+import BookBar from "../components/BookBar.astro";
+import { links, faq } from "../data/site";
+
+const title = "Фарбування, стрижки, AirTouch і догляд у Львові | COMME il FAUT";
+const description = "Фарбування, AirTouch і балаяж, стрижки, відновлення волосся, зачіски й макіяж у центрі Львова з 1996 року. COMME il FAUT Beauty Space, вул. Академіка В. Гнатюка, 18. Онлайн-запис.";
+const h1 = "COMME il FAUT: колір, стрижки й догляд за волоссям у центрі Львова з 1996 року";
+
+const salon = {
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  name: "COMME il FAUT Beauty Space",
+  foundingDate: "1996-03-29",
+  telephone: "+380976403050",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Академіка В. Гнатюка, 18", addressLocality: "Львів", postalCode: "79007", addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "16:00" },
+  ],
+  sameAs: [links.instagram, links.facebook, links.telegram],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(salon)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Works />
+  <Prices />
+  <Stylists />
+  <Reviews />
+  <Story />
+  <Gift />
+  <Faq />
+  <Visit />
+  <Footer slot="footer" />
+  <BookBar slot="footer" />
+</Base>

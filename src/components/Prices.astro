@@ -1,0 +1,37 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { links, prices } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<section id="prices" data-rec="R-001" class="section on-night prices" aria-labelledby="prices-title">
+  <div class="container prices__layout">
+    <div class="prices__intro">
+      <h2 id="prices-title" class="h2">Ціни від — і від чого залежить сума</h2>
+      <p class="muted">Ціна залежить від довжини (від I — найкоротша до V — найдовша), густини й стану волосся та витрати матеріалу. ТОП — окрема ціна ТОП-стиліста. Фарба, час і робота стиліста вже в ціні.</p>
+      <div class="prices__ctas">
+        <a class="btn btn--light" href={links.book} target="_blank" rel="noopener">Записатися онлайн</a>
+        <a class="btn btn--line-light" href={links.instagramDirect} target="_blank" rel="noopener">Надіслати фото в Direct</a>
+      </div>
+      <p class="prices__hint">Надішліть фото волосся в Instagram Direct: підкажемо орієнтовну ціну.</p>
+    </div>
+
+    <div class="prices__list-wrap">
+      <ul class="prices__list">
+        {prices.map((p) => (
+          <li class="price-row">
+            <span class={`price-row__thumb${p.tone ? ` price-row__thumb--${p.tone}` : ""}`} aria-hidden="true">
+              {p.thumb && <img src={B + `img/gal/${p.thumb}-420.webp`} width="420" height="525" alt="" loading="lazy" decoding="async" />}
+            </span>
+            <h3><FutureLink note="Розділ у розробці">{p.title}</FutureLink></h3>
+            <p class="price-row__price num">{p.price}</p>
+            <p class="price-row__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="prices__notes">
+        <p>Консультація — безкоштовно. Діагностика K-Scan — <span class="num">500 грн</span>, безкоштовно, якщо ви обираєте відновлення.</p>
+        <p><FutureLink note="Розділ у розробці">Повний прайс</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>

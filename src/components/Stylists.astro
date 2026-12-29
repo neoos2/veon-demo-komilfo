@@ -1,0 +1,25 @@
+---
+import { links, stylists, stylistLink } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<section id="stylists" data-rec="R-004" class="section on-powder stylists" aria-labelledby="stylists-title">
+  <div class="container">
+    <div class="stylists__head">
+      <h2 id="stylists-title" class="h2">Сім стилістів — оберіть свого</h2>
+      <p>До команди ми запрошуємо лише тих, кому самі довіряємо своє волосся.</p>
+    </div>
+    <ul class="stylists__list">
+      {stylists.map((s) => (
+        <li class="stylist">
+          <img src={B + `img/team/${s.photo}.webp`} width="320" height="320" alt={`${s.name}, стиліст COMME il FAUT`} loading="lazy" decoding="async" />
+          <h3>{s.name}{s.top && <span class="stylist__top">ТОП</span>}</h3>
+          <p class="stylist__role">{s.role}</p>
+          <a class="btn btn--ghost btn--sm" href={stylistLink(s.id)} target="_blank" rel="noopener">Записатися до {s.to}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="stylists__foot">
+      <a class="btn" href={links.chooseStylist} target="_blank" rel="noopener">Обрати стиліста й час</a>
+    </div>
+  </div>
+</section>

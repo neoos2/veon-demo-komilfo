@@ -1,0 +1,42 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { links, contact } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const nav = [
+  { href: "#works", label: "Роботи" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#stylists", label: "Стилісти" },
+  { href: "#reviews", label: "Відгуки" },
+  { href: "#visit", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__in">
+    <a class="logo" href="#top" aria-label="COMME il FAUT — на початок сторінки">
+      <img src={B + "img/brand/logo-top-dark.webp"} width="480" height="111" alt="COMME il FAUT" />
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note="Розділ у розробці">Домашній догляд</FutureLink></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm site-header__book" href={links.book} target="_blank" rel="noopener">Записатися</a>
+    <details class="menu" data-menu>
+      <summary aria-label="Меню розділів"><span class="menu__open">Меню</span><span class="menu__close">Закрити</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Розділи сторінки (мобільне меню)">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+            <li><FutureLink note="Розділ у розробці">Домашній догляд</FutureLink></li>
+          </ul>
+        </nav>
+        <div class="menu__channels">
+          <a class="tlink" href={links.instagramDirect} target="_blank" rel="noopener">Instagram</a>
+          <a class="tlink" href={links.telegram} target="_blank" rel="noopener">Telegram</a>
+          <a class="tlink" href={links.phone}><span class="label">Тел.:</span><span class="num">{contact.phoneText}</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

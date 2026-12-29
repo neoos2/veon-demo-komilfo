@@ -1,0 +1,16 @@
+---
+// Порівняння «до/після»: повзунок input[type=range] змінює clip-path шару «до». Без JS — рівно навпіл.
+interface Props { before: string; after: string; name: string; }
+const { before, after, name } = Astro.props;
+---
+<figure class="ba-wrap">
+  <div class="ba" data-ba style="--pos: 50%">
+    <img src={after} width="720" height="900" alt={`${name}: після`} loading="lazy" decoding="async" draggable="false" />
+    <img class="ba__before" src={before} width="720" height="900" alt={`${name}: до`} loading="lazy" decoding="async" draggable="false" />
+    <span class="ba__line" aria-hidden="true"></span>
+    <span class="ba__tag ba__tag--l" aria-hidden="true">До</span>
+    <span class="ba__tag ba__tag--r" aria-hidden="true">Після</span>
+    <input type="range" min="0" max="100" value="50" aria-label={`Порівняти до і після: ${name}`} />
+  </div>
+  <figcaption>{name}<span> — фото салону</span></figcaption>
+</figure>

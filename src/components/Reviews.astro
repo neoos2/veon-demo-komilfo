@@ -1,0 +1,32 @@
+---
+import { links, contact, reviews } from "../data/site";
+const [first, ...rest] = reviews;
+const rate = contact.rating;
+const n = contact.reviewsCount;
+---
+<section id="reviews" data-rec="R-003, GA-R004" class="section reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="reviews__head">
+      <h2 id="reviews-title" class="h2"><span class="num">{rate}</span> ★ у Google — <span class="num">{n}</span> відгуки</h2>
+      <p class="reviews__src">Відгуки з Google, дослівно</p>
+    </div>
+    <div class="reviews__layout">
+      <figure class="quote-big">
+        <blockquote>{first.text}</blockquote>
+        <figcaption><b>{first.author}</b>{first.stylist && <> — стиліст {first.stylist}</>}</figcaption>
+      </figure>
+      <div class="quotes">
+        {rest.map((r) => (
+          <figure class="quote">
+            <blockquote>{r.text}</blockquote>
+            <figcaption><b>{r.author}</b>{r.stylist && <> — стиліст {r.stylist}</>}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="reviews__foot">
+      <a class="btn btn--ghost" href={links.maps} target="_blank" rel="noopener">Усі відгуки в Google</a>
+      <a class="tlink" href={links.maps} target="_blank" rel="noopener">Залишити відгук</a>
+    </div>
+  </div>
+</section>

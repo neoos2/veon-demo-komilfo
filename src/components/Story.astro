@@ -1,0 +1,27 @@
+---
+import { story, brands } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<section id="story" class="section on-night story" aria-labelledby="story-title">
+  <div class="container">
+    <h2 id="story-title" class="h2">Тридцять років у центрі Львова</h2>
+    <ol class="story__years">
+      {story.map((y, i) => (
+        <li class="year" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <span class="year__n">{y.year}</span>
+          <span class="year__date">{y.date}</span>
+          <p class="year__text">{y.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="story__motto">Тільки так, і не інакше</p>
+    <div class="brands">
+      <h3>Бренди, з якими ми працюємо</h3>
+      <ul>
+        {brands.map((b) => (
+          <li>{b.file ? <img src={B + `img/brands/${b.file}.webp`} width={b.w} height="96" alt={b.name} loading="lazy" decoding="async" /> : <span class="brand-word">{b.name}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

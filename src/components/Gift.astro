@@ -1,0 +1,20 @@
+---
+import { links, contact } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<section id="gift" class="section gift" aria-labelledby="gift-title">
+  <div class="container gift__layout">
+    <figure class="gift__img">
+      <img src={B + "img/brand/gift-front-900.webp"} width="900" height="425" alt="Подарунковий сертифікат «Подаруйте емоцію» COMME il FAUT, лицьова сторона" loading="lazy" decoding="async" />
+    </figure>
+    <div class="gift__text">
+      <h2 id="gift-title" class="h2">Подаруйте емоцію</h2>
+      <p class="gift__sum num" style="margin-top: var(--s-4)">від 1 500 грн</p>
+      <p>На ім'я близької людини. Вона сама обере колір, догляд, укладку чи макіяж і прийде, коли їй зручно. Сертифікат діє 3 місяці й зараховується в оплату будь-яких послуг.</p>
+      <div class="gift__actions">
+        <a class="btn" href={links.gift} target="_blank" rel="noopener">Подарувати онлайн</a>
+        <span>або за телефоном <a class="tlink" href={links.phone}><span class="label">Тел.:</span><span class="num">{contact.phoneText}</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
